@@ -1,0 +1,30 @@
+# Local measurements and session reports
+*.csv
+*.tsv
+*.log
+*.etl
+*.pcap*
+*.dmp
+/tests/*
+!/tests/Checks.cs
+
+# Build output
+*.exe
+*.dll
+*.pdb
+*.zip
+/src/Icon.ico
+bin/
+obj/
+/out/
+
+# Local configuration
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+Thumbs.db
+Desktop.ini

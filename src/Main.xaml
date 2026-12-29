@@ -1,0 +1,351 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="稳线 · CS2 校园网助手" Width="1020" Height="710" WindowStyle="None"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="#0C111A"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14" Foreground="#F1F6FC"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Faint" Color="#93A2B9"/>
+    <SolidColorBrush x:Key="Mint" Color="#51E3BC"/>
+    <SolidColorBrush x:Key="Blue" Color="#75ACFF"/>
+    <SolidColorBrush x:Key="Line" Color="#273241"/>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="#141D29"/><Setter Property="BorderBrush" Value="#263242"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/>
+    </Style>
+    <Style x:Key="Minor" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Faint}"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="H2" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#F1F6FC"/><Setter Property="FontSize" Value="17"/>
+      <Setter Property="FontWeight" Value="DemiBold"/><Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Body" TargetType="TextBlock" BasedOn="{StaticResource Minor}">
+      <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="23"/>
+      <Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="#AFBFD2"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#DBE5F3"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="#222E40"/><Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="16,0"/><Setter Property="Height" Value="36"/>
+      <Setter Property="FontSize" Value="13"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border x:Name="Box" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="8">
+            <Grid>
+              <Border Background="White" x:Name="Light" Opacity="0" CornerRadius="8"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Light" Property="Opacity" Value=".082"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Light" Property="Opacity" Value=".12"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".7"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".43"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Flat" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="{StaticResource Faint}"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="12,0"/>
+    </Style>
+    <Style x:Key="Nav" TargetType="Button" BasedOn="{StaticResource Flat}">
+      <Setter Property="Height" Value="42"/><Setter Property="Width" Value="102"/><Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style x:Key="Selector" TargetType="Button" BasedOn="{StaticResource Flat}">
+      <Setter Property="Height" Value="31"/><Setter Property="Padding" Value="16,0"/>
+    </Style>
+    <Style x:Key="Number" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="40"/><Setter Property="FontFamily" Value="Bahnschrift, Segoe UI"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Unit" TargetType="TextBlock" BasedOn="{StaticResource Minor}">
+      <Setter Property="Margin" Value="6,11,0,0"/><Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontSize" Value="16"/>
+    </Style>
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="CheckBox">
+          <Border Width="37" Height="21" Background="#3A495E" CornerRadius="11" x:Name="track">
+            <Ellipse Fill="#E4EDF8" Width="15" Height="15" HorizontalAlignment="Left" Margin="3,0" x:Name="dot"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="track" Property="Background" Value="#51E3BC"/>
+              <Setter TargetName="dot" Property="HorizontalAlignment" Value="Right"/>
+              <Setter TargetName="dot" Property="Fill" Value="#0B3329"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="track" Property="Opacity" Value=".86"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Viewbox Stretch="Uniform">
+    <Border Width="1020" Height="710" Background="#0C111A" BorderBrush="#2B3645" BorderThickness="1">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="67"/><RowDefinition Height="78"/><RowDefinition/></Grid.RowDefinitions>
+      <Border Name="TitleArea" BorderThickness="0,0,0,1" BorderBrush="#222C3B" Background="#0F1520">
+        <Grid Margin="26,0,13,0">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Border Background="#51E3BC" Width="35" Height="35" CornerRadius="10">
+              <Path Data="M 5,19 H 11 L 15,9 L 20,26 L 24,16 H 30" Stroke="#09251F" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="3.1"/>
+            </Border>
+            <TextBlock Text="稳线" FontSize="21" FontWeight="Bold" VerticalAlignment="Center" Margin="11,0,11,0"/>
+            <TextBlock Text="CS2 校园网助手" Style="{StaticResource Minor}" Margin="0,3,0,0"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Grid><Button Name="Nav0" Content="网络实况" Style="{StaticResource Nav}"/><Border Name="Tab0" Width="48" Height="3" VerticalAlignment="Bottom" Background="{StaticResource Mint}" CornerRadius="2"/></Grid>
+            <Grid><Button Name="Nav1" Content="对局调校" Style="{StaticResource Nav}"/><Border Name="Tab1" Width="48" Height="3" VerticalAlignment="Bottom" Background="{StaticResource Mint}" CornerRadius="2"/></Grid>
+            <Grid><Button Name="Nav2" Content="监测记录" Style="{StaticResource Nav}"/><Border Name="Tab2" Width="48" Height="3" VerticalAlignment="Bottom" Background="{StaticResource Mint}" CornerRadius="2"/></Grid>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Ellipse Width="7" Height="7" Name="GameLamp" Fill="#728299" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock Name="GameState" Style="{StaticResource Minor}" Text="检测 CS2" />
+            <Border Background="#2A3444" Width="1" Height="18" Margin="19,0,9,0"/>
+            <Button Name="Minimize" ToolTip="最小化，继续监测" Style="{StaticResource Flat}" Width="36" Padding="0">
+              <Path Data="M0,6 H12" Stroke="#C1CEE1" StrokeThickness="1.5"/>
+            </Button>
+            <Button Name="Close" ToolTip="退出并恢复 Wi-Fi 设置" Style="{StaticResource Flat}" Width="36" Padding="0">
+              <Path Data="M0,0 L11,11 M11,0 L0,11" Stroke="#C1CEE1" StrokeThickness="1.5"/>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="1" Margin="26,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" ToolTip="平台只用于分类记录和展示建议，不会切换游戏线路。">
+          <TextBlock Style="{StaticResource Minor}" Text="对局平台" Margin="0,0,13,0"/>
+          <Border Height="39" CornerRadius="10" Background="#151E2B" Padding="4">
+            <StackPanel Orientation="Horizontal">
+              <Button Style="{StaticResource Selector}" Name="P0" Content="完美世界"/>
+              <Button Style="{StaticResource Selector}" Name="P1" Content="5E" Padding="20,0"/>
+              <Button Style="{StaticResource Selector}" Name="P2" Content="国服官匹"/>
+              <Button Style="{StaticResource Selector}" Name="P3" Content="国际服"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Name="Compare" Foreground="{StaticResource Mint}" Background="#193630" Padding="13,0" Margin="0,0,21,0" Content="2 分钟对比" ToolTip="交替测 4 轮，每轮 30 次采样。测试时会临时开启和关闭 Wi-Fi 游戏模式，完成后回到常规模式。"/>
+          <Ellipse Width="7" Height="7" Fill="{StaticResource Mint}" Margin="0,0,9,0"/>
+          <TextBlock Style="{StaticResource Minor}" Text="本段监测"/>
+          <TextBlock Name="Elapsed" FontFamily="Consolas" FontSize="15" VerticalAlignment="Center" Foreground="#CED8EA" Margin="9,1,18,0" Text="00:00"/>
+          <Button Name="Save" ToolTip="保存这段监测摘要并重新计时，每段至少 10 次采样。" Padding="14,0">
+            <StackPanel Orientation="Horizontal">
+              <Path Stroke="#CEE0F4" StrokeThickness="1.4" StrokeLineJoin="Round" Data="M1,1 H11 L15,5 V15 H1 Z M5,1 V6 H11 V1 M5,15 V10 H11 V15" VerticalAlignment="Center" Margin="0,0,9,0"/>
+              <TextBlock Text="保存本段" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="2" Name="Live" Margin="26,0,26,23">
+        <Grid.RowDefinitions><RowDefinition Height="126"/><RowDefinition Height="16"/><RowDefinition Height="300"/><RowDefinition Height="16"/><RowDefinition/></Grid.RowDefinitions>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Card}" Padding="18,13" ToolTip="到外网参考点的 Ping 往返时间，游戏内延迟请看 CS2 遥测。P95 表示约 95% 的有效回包延迟不超过该值。">
+            <Grid>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                <Path Data="M1,10 H5 L8,2 L12,16 L15,7 H19" Stroke="{StaticResource Mint}" StrokeThickness="2" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+                <TextBlock Text="外网参考延迟" Margin="9,0,0,0" Foreground="#C2CFE0"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,0">
+                <TextBlock Style="{StaticResource Number}" Name="Ping" Foreground="{StaticResource Mint}" Text="—"/>
+                <TextBlock Style="{StaticResource Unit}" Text="ms"/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource Minor}" VerticalAlignment="Bottom" Name="PingNote"/>
+            </Grid>
+          </Border>
+          <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,13" ToolTip="外网连续两次成功响应的延迟差绝对值的平均数，越低越平稳。">
+            <Grid>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                <Path Data="M1,6 V12 M5,3 V15 M9,0 V18 M13,5 V13 M17,2 V16" Stroke="#BBA4FF" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="2" VerticalAlignment="Center"/>
+                <TextBlock Text="延迟抖动" Margin="9,0,0,0" Foreground="#C2CFE0"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,0">
+                <TextBlock Style="{StaticResource Number}" Name="Jitter" Text="—"/><TextBlock Style="{StaticResource Unit}" Text="ms"/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource Minor}" VerticalAlignment="Bottom" Name="JitterNote"/>
+            </Grid>
+          </Border>
+          <Border Grid.Column="4" Style="{StaticResource Card}" Padding="18,13" ToolTip="外网参考点超时或未成功响应的比例，不能直接等同于 CS2 的丢包率。">
+            <Grid>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                <Path Data="M2,5 L9,1 L16,5 V13 L9,17 L2,13 Z M2,5 L9,9 L16,5 M9,9 V17" Stroke="#FFB466" StrokeThickness="1.75" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+                <TextBlock Text="探测未响应" Margin="9,0,0,0" Foreground="#C2CFE0"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,0">
+                <TextBlock Style="{StaticResource Number}" Name="Loss" Text="—"/><TextBlock Style="{StaticResource Unit}" Text="%"/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource Minor}" VerticalAlignment="Bottom" Name="LossNote"/>
+            </Grid>
+          </Border>
+          <Border Grid.Column="6" Style="{StaticResource Card}" Padding="18,13" ToolTip="本机到 IPv4 网关的往返时间。部分校园网网关会降低 Ping 的处理优先级。">
+            <Grid>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                <Path Data="M0,6 Q9,-2 18,6 M3,10 Q9,4 15,10 M6,14 Q9,11 12,14 M9,17 V18" Stroke="{StaticResource Blue}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/>
+                <TextBlock Text="网关延迟" Margin="9,0,0,0" Foreground="#C2CFE0"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,0">
+                <TextBlock Style="{StaticResource Number}" Name="Edge" Foreground="{StaticResource Blue}" Text="—"/><TextBlock Style="{StaticResource Unit}" Text="ms"/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource Minor}" VerticalAlignment="Bottom" Name="WifiNote"/>
+            </Grid>
+          </Border>
+        </Grid>
+        <Grid Grid.Row="2">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition Width="302"/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Card}" Padding="20,0">
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition/><RowDefinition Height="48"/></Grid.RowDefinitions>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <TextBlock Style="{StaticResource H2}" Text="延迟走势"/>
+                <Ellipse Width="8" Height="8" Fill="{StaticResource Mint}" Margin="23,0,7,0"/><TextBlock Style="{StaticResource Minor}" Text="外网"/>
+                <Ellipse Width="8" Height="8" Fill="{StaticResource Blue}" Margin="17,0,7,0"/><TextBlock Style="{StaticResource Minor}" Text="网关"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource Selector}" Name="Range0" Content="1 分钟" Padding="11,0" Height="28"/>
+                <Button Style="{StaticResource Selector}" Name="Range1" Content="5 分钟" Padding="11,0" Height="28"/>
+              </StackPanel>
+              <Grid Name="PlotHost" Grid.Row="1" Margin="0,0,0,5" ClipToBounds="True" ToolTip="断线处表示没有有效回包，顶部橙点标记外网未响应。图表与上方统计使用相同时间范围。"/>
+              <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}">
+                <Grid>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" ToolTip="当前网卡总收发速率，包含本机所有程序的流量。">
+                    <Path Stroke="{StaticResource Mint}" StrokeThickness="1.7" Data="M6,0 V13 M1,8 L6,13 L11,8" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource Minor}" Margin="7,0,19,0" Name="Download" Text="— KB/s"/>
+                    <Path Stroke="{StaticResource Blue}" StrokeThickness="1.7" Data="M6,13 V0 M1,5 L6,0 L11,5" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource Minor}" Margin="7,0,0,0" Name="Upload" Text="— KB/s"/>
+                  </StackPanel>
+                  <TextBlock Style="{StaticResource Minor}" Name="Route" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="310" ToolTip="这里只显示外网参考点的系统路由。CS2 可能经过其他线路。"/>
+                </Grid>
+              </Border>
+            </Grid>
+          </Border>
+          <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,16">
+            <Border.Background>
+              <RadialGradientBrush Center="0.92,0.08" RadiusX="0.85" RadiusY="0.9" GradientOrigin="0.92,0.08">
+                <GradientStop Offset="0" Color="#193A3A"/><GradientStop Offset=".82" Color="#141D29"/>
+              </RadialGradientBrush>
+            </Border.Background>
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="36"/><RowDefinition Height="34"/><RowDefinition Height="42"/><RowDefinition Height="64"/><RowDefinition/></Grid.RowDefinitions>
+              <StackPanel Orientation="Horizontal">
+                <Path Stroke="{StaticResource Mint}" StrokeThickness="1.9" StrokeLineJoin="Round" Data="M11,1 L20,5 V11 Q20,18 11,22 Q2,18 2,11 V5 Z M7,11 L10,14 L15,8" VerticalAlignment="Center"/>
+                <TextBlock Style="{StaticResource H2}" Text="Wi-Fi 游戏模式" Margin="10,0,0,0"/>
+              </StackPanel>
+              <TextBlock Name="ModeState" HorizontalAlignment="Right" Style="{StaticResource Minor}" Text="待开启"/>
+              <TextBlock Grid.Row="1" Text="暂停后台扫描" VerticalAlignment="Center" Foreground="#CBDAE8" ToolTip="减少 Wi-Fi 寻找其他热点时的干扰。移动使用时建议关闭。"/>
+              <TextBlock Grid.Row="1" Name="Scan" HorizontalAlignment="Right" Style="{StaticResource Minor}" Text="未启用"/>
+              <TextBlock Grid.Row="2" Text="请求实时传输" VerticalAlignment="Center" Foreground="#CBDAE8" ToolTip="请求无线驱动进入媒体流模式，实际效果取决于网卡与驱动。"/>
+              <TextBlock Grid.Row="2" Name="Stream" HorizontalAlignment="Right" Style="{StaticResource Minor}" Text="未启用"/>
+              <TextBlock Grid.Row="3" Style="{StaticResource Minor}" Name="ModeHint" TextWrapping="Wrap" Text="适合固定位置，退出工具自动恢复。"/>
+              <Button Grid.Row="4" Name="Mode" Height="48" Background="{StaticResource Mint}" Foreground="#062C24" FontSize="16" FontWeight="Bold">
+                <StackPanel Orientation="Horizontal">
+                  <Path Name="Bolt" Data="M10,0 L1,11 H8 L6,19 L16,7 H9 Z" Fill="#062C24" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                  <TextBlock Name="ModeText" Text="开启游戏模式" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <TextBlock Grid.Row="5" Style="{StaticResource Minor}" Text="随 CS2 启停" ToolTip="工具运行期间，每 5 秒检查一次 CS2 进程。"/>
+              <CheckBox Grid.Row="5" Style="{StaticResource Switch}" Name="Auto" HorizontalAlignment="Right" ToolTip="保持工具运行，启动 CS2 后自动开启，退出游戏自动恢复。"/>
+            </Grid>
+          </Border>
+        </Grid>
+        <Border Grid.Row="4" Style="{StaticResource Card}" Padding="19,0">
+          <Grid>
+            <Border Name="AdviceBox" Width="40" Height="40" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="12" Background="#23394C">
+              <Path Name="AdviceMark" Data="M10,1 A9,9 0 1 1 9.99,1 M10,5 V11 M10,14 V15" Stroke="{StaticResource Blue}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center" Margin="55,0,105,0">
+              <TextBlock Name="AdviceTitle" Text="正在采样" FontSize="15" FontWeight="DemiBold" Margin="0,0,0,5"/>
+              <TextBlock Name="AdviceDetail" Style="{StaticResource Minor}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Button Name="Adjust" HorizontalAlignment="Right" Style="{StaticResource Flat}" Foreground="{StaticResource Mint}" Content="去调校   ›"/>
+          </Grid>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="2" Name="Tune" Margin="26,0,26,23" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="560"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Style="{StaticResource Card}" Padding="24,20">
+          <StackPanel>
+            <TextBlock Style="{StaticResource H2}" Text="CS2 游戏内设置"/>
+            <TextBlock Text="只复制控制台命令，不写入游戏文件。也可直接在设置菜单调整。" Style="{StaticResource Minor}" Margin="0,9,0,20"/>
+            <Border CornerRadius="10" Padding="16,13" Background="#182F33" Height="97">
+              <StackPanel>
+                <TextBlock Name="PlatformTitle" FontSize="15" Foreground="{StaticResource Mint}" FontWeight="DemiBold"/>
+                <TextBlock Name="PlatformAdvice" Style="{StaticResource Body}" Margin="0,5,0,0"/>
+              </StackPanel>
+            </Border>
+            <TextBlock Text="01    打开游戏内遥测" FontWeight="DemiBold" FontSize="15" Margin="0,19,0,6"/>
+            <TextBlock Style="{StaticResource Body}" Text="在「设置 → 游戏 → 遥测」里始终显示延迟、网络问题和帧时间。瞬移时看网络异常，画面卡住时看帧时间是否突增。"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+              <Button Name="ShowTelemetry" Content="复制 · 始终显示" Foreground="{StaticResource Mint}" Margin="0,0,10,0"/>
+              <Button Name="ResetTelemetry" Content="复制 · 仅异常时显示"/>
+            </StackPanel>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,19,0,16"/>
+            <TextBlock Text="02    频繁瞬移时再试缓冲" FontWeight="DemiBold" FontSize="15" Margin="0,0,0,6"/>
+            <TextBlock Style="{StaticResource Body}" Text="在「游戏」中找到平滑丢包和抖动的缓冲选项。先试 1 个数据包，会增加一点操作延迟。网络稳定或手感变差时改回 0。"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+              <Button Name="Buffer1" Content="复制 · 缓冲 1 个包" Foreground="{StaticResource Mint}" Margin="0,0,10,0"/>
+              <Button Name="Buffer0" Content="复制 · 关闭缓冲"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource Minor}" Margin="0,18,0,0" TextWrapping="Wrap" LineHeight="21" Text="命令用法　先在「游戏」中启用开发者控制台，按 ~ 键打开，粘贴后回车。修改前记下原值，设置可能跨局保留。"/>
+          </StackPanel>
+        </Border>
+        <Grid Grid.Column="2">
+          <Grid.RowDefinitions><RowDefinition Height="262"/><RowDefinition Height="16"/><RowDefinition/></Grid.RowDefinitions>
+          <Border Style="{StaticResource Card}" Padding="21,20">
+            <StackPanel>
+              <TextBlock Style="{StaticResource H2}" Text="晚高峰减少带宽占用"/>
+              <TextBlock Style="{StaticResource Body}" Margin="0,12,0,14" Text="暂停 Steam 更新、网盘同步和直播上传。在资源监视器的「网络」页按总字节数排序，找出占用带宽的程序。"/>
+              <StackPanel Orientation="Horizontal">
+                <Button Name="Steam" Content="Steam 下载页" Margin="0,0,9,0"/>
+                <Button Name="Resmon" Content="资源监视器"/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource Minor}" Margin="0,16,0,0" TextWrapping="Wrap" LineHeight="22" Text="如果室友下载时网关也跳高，先用网线做对照。共用自有路由器时，可和室友协商开启智能队列管理（SQM）或限制下载速度。"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="2" Style="{StaticResource Card}" Padding="21,20">
+            <StackPanel>
+              <TextBlock Style="{StaticResource H2}" Text="外网参考线路"/>
+              <StackPanel Orientation="Horizontal" Margin="0,15,0,12">
+                <Button Name="D0" Content="阿里  223.5.5.5" Padding="12,0" Margin="0,0,9,0"/>
+                <Button Name="D1" Content="腾讯  119.29.29.29" Padding="12,0"/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource Minor}" Name="RouteDetail" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Name="RouteAdvice" Style="{StaticResource Body}" Margin="0,12,0,0"/>
+              <TextBlock Style="{StaticResource Minor}" Margin="0,12,0,0" TextWrapping="Wrap" LineHeight="21" Text="每秒发送一次 Ping。切换参考点会开始新一段监测，不会更改 DNS 或游戏线路。"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Grid>
+      <Border Grid.Row="2" Name="Records" Margin="26,0,26,23" Visibility="Collapsed" Style="{StaticResource Card}" Padding="22,18">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition Height="49"/><RowDefinition/><RowDefinition Height="44"/></Grid.RowDefinitions>
+          <TextBlock Style="{StaticResource H2}" Text="分段监测记录"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="Clear" Style="{StaticResource Flat}" Content="清空记录" Margin="0,0,10,0"/>
+            <Button Name="Export" Content="导出 CSV" Foreground="{StaticResource Mint}"/>
+          </StackPanel>
+          <TextBlock Grid.Row="1" Name="Summary" Style="{StaticResource Minor}" TextWrapping="Wrap" LineHeight="21" Text="建议在同一平台、参考点和线路下各测 3 分钟，对比常规和游戏模式的 P95 与抖动，数值越低越好。"/>
+          <Grid Grid.Row="2">
+            <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition/></Grid.RowDefinitions>
+            <Border Background="#1F2A3B" CornerRadius="7"><Grid Name="TableHead"/></Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+              <StackPanel Name="TableRows"/>
+            </ScrollViewer>
+            <StackPanel Grid.Row="1" Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource H2}" Text="还没有监测记录" HorizontalAlignment="Center"/>
+              <TextBlock Style="{StaticResource Minor}" Margin="0,12,0,0" Text="监测满 10 次后，点击右上角「保存本段」。"/>
+            </StackPanel>
+          </Grid>
+          <Border Grid.Row="3" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}">
+            <TextBlock Style="{StaticResource Minor}" Text="延迟和抖动单位为 ms。切换模式、线路、平台或退出时自动保存满 10 次的分段。仅在本机保留最近 50 段。"/>
+          </Border>
+        </Grid>
+      </Border>
+      <Border Grid.RowSpan="3" Name="Toast" Background="#E7F9F4" Padding="22,13" Visibility="Collapsed" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,36" CornerRadius="10">
+        <TextBlock Name="ToastText" FontWeight="DemiBold" Foreground="#132E2A" TextWrapping="Wrap" MaxWidth="680"/>
+      </Border>
+    </Grid>
+    </Border>
+  </Viewbox>
+</Window>
